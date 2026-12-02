@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOMIVA — Serviços para a sua casa</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#explore" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">🏠</span>
+        <span class="brand-text">HOMIVA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button type="button" class="nav-link active" data-view="explore">Explorar serviços</button>
+        <button type="button" class="nav-link" data-view="account">Minha conta</button>
+        <button type="button" class="nav-link" id="navAdvertiseBtn">Anunciar serviço</button>
+      </nav>
+
+      <div class="auth-actions" id="authActions"></div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- VISÃO: EXPLORAR E BUSCAR SERVIÇOS -->
+    <section id="viewExplore" class="view-section active">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="hero-pill">Cuidado residencial de confiança</span>
+            <h1>Encontre o profissional ideal para a sua casa em segundos</h1>
+            <p>
+              Conecte-se com especialistas em limpeza, elétrica, hidráulica, reparos, pintura e jardinagem.
+              Peça orçamentos, compare propostas e contrate com tranquilidade.
+            </p>
+          </div>
+
+          <form id="searchForm" class="search-bar" autocomplete="off">
+            <div class="search-field">
+              <label for="searchQuery" class="sr-only">O que você precisa?</label>
+              <input
+                type="text"
+                id="searchQuery"
+                placeholder="Ex.: faxina, chuveiro, vazamento, pintura..."
+              />
+            </div>
+            <div class="search-field search-city">
+              <label for="searchCity" class="sr-only">Cidade ou bairro</label>
+              <input
+                type="text"
+                id="searchCity"
+                placeholder="Cidade ou bairro (ex.: São Paulo)"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </form>
+
+          <div class="category-chips" id="categoryChips" aria-label="Categorias em destaque"></div>
+        </div>
+      </section>
+
+      <section class="container catalog-section">
+        <div class="catalog-toolbar">
+          <div>
+            <h2 class="section-title">Profissionais e serviços compatíveis</h2>
+            <p class="results-meta" id="resultsMeta">Carregando serviços...</p>
+          </div>
+          <div class="toolbar-controls">
+            <button type="button" class="btn btn-outline mobile-only" id="toggleFiltersBtn">
+              Filtros
+            </button>
+            <label class="sort-label">
+              <span>Ordenar:</span>
+              <select id="sortSelect">
+                <option value="compatibility">Maior compatibilidade</option>
+                <option value="rating">Melhor avaliação</option>
+                <option value="price_asc">Menor preço</option>
+                <option value="price_desc">Maior preço</option>
+                <option value="recent">Mais recentes</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="filters-panel" id="filtersPanel" aria-label="Filtros de busca">
+            <div class="filters-header">
+              <h3>Refinar busca</h3>
+              <button type="button" class="btn-link" id="clearFiltersBtn">Limpar</button>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterCategory">Categoria</label>
+              <select id="filterCategory">
+                <option value="">Todas as categorias</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterMinPrice">Preço mínimo (R$)</label>
+              <input type="number" id="filterMinPrice" min="0" step="10" placeholder="Ex.: 100" />
+            </div>
+
+            <div class="filter-group">
+              <label for="filterMaxPrice">Preço máximo (R$)</label>
+              <input type="number" id="filterMaxPrice" min="0" step="10" placeholder="Ex.: 350" />
+            </div>
+
+            <div class="filter-group">
+              <label for="filterMinRating">Avaliação mínima</label>
+              <select id="filterMinRating">
+                <option value="">Qualquer nota</option>
+                <option value="4.5">4.5 ★ ou mais</option>
+                <option value="4">4.0 ★ ou mais</option>
+                <option value="3">3.0 ★ ou mais</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="applyFiltersBtn">
+              Aplicar filtros
+            </button>
+          </aside>
+
+          <div class="services-grid" id="servicesGrid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VISÃO: ÁREA DA CONTA ÚNICA -->
+    <section id="viewAccount" class="view-section">
+      <div class="container account-container">
+        <div id="accountGuestNotice" class="empty-card hidden">
+          <h2>Acesse sua conta única HOMIVA</h2>
+          <p>
+            Com uma única conta você pode solicitar orçamentos, acompanhar propostas e também ativar seu
+            perfil profissional para anunciar serviços.
+          </p>
+          <button type="button" class="btn btn-primary" id="accountLoginCta">Entrar ou criar conta</button>
+        </div>
+
+        <div id="accountWorkspace" class="hidden">
+          <div class="account-banner">
+            <div>
+              <h1 id="accountGreeting">Olá!</h1>
+              <p id="accountRoleSummary" class="muted"></p>
+            </div>
+            <div class="account-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="clientQuotes">Minhas solicitações</button>
+              <button type="button" class="tab-btn" data-tab="providerQuotes">Orçamentos recebidos</button>
+              <button type="button" class="tab-btn" data-tab="myServices">Meus anúncios</button>
+              <button type="button" class="tab-btn" data-tab="proProfile">Perfil profissional</button>
+            </div>
+          </div>
+
+          <!-- Aba: Minhas solicitações (Cliente) -->
+          <div class="tab-panel active" id="tab-clientQuotes">
+            <div class="panel-header">
+              <h2>Minhas solicitações de orçamento</h2>
+              <button type="button" class="btn btn-outline" id="goExploreBtn">Buscar mais serviços</button>
+            </div>
+            <div id="clientQuotesList" class="cards-stack"></div>
+          </div>
+
+          <!-- Aba: Orçamentos recebidos (Profissional) -->
+          <div class="tab-panel" id="tab-providerQuotes">
+            <div class="panel-header">
+              <h2>Orçamentos recebidos</h2>
+            </div>
+            <div id="providerQuotesList" class="cards-stack"></div>
+          </div>
+
+          <!-- Aba: Meus anúncios -->
+          <div class="tab-panel" id="tab-myServices">
+            <div class="panel-header">
+              <h2>Meus anúncios de serviços</h2>
+              <button type="button" class="btn btn-primary" id="newServiceBtn">+ Novo anúncio</button>
+            </div>
+            <div id="proRequiredBanner" class="alert-warm hidden">
+              <strong>Ative seu perfil profissional primeiro:</strong>
+              <span>Para publicar anúncios, preencha e ative seu perfil na aba "Perfil profissional".</span>
+            </div>
+            <div id="myServicesList" class="cards-stack"></div>
+          </div>
+
+          <!-- Aba: Perfil Profissional -->
+          <div class="tab-panel" id="tab-proProfile">
+            <div class="panel-header">
+              <h2>Meu perfil profissional</h2>
+            </div>
+            <form id="profileForm" class="card form-card">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="profDisplayName">Nome de exibição profissional *</label>
+                  <input type="text" id="profDisplayName" required minlength="2" maxlength="120"
+                         placeholder="Ex.: João Silva — Reparos & Elétrica" />
+                </div>
+                <div class="form-group">
+                  <label for="profCity">Cidade principal *</label>
+                  <input type="text" id="profCity" required minlength="2" maxlength="80"
+                         placeholder="Ex.: São Paulo" />
+                </div>
+                <div class="form-group">
+                  <label for="profNeighborhoods">Bairros atendidos</label>
+                  <input type="text" id="profNeighborhoods" maxlength="200"
+                         placeholder="Ex.: Pinheiros, Vila Madalena, Perdizes" />
+                </div>
+                <div class="form-group">
+                  <label for="profPhone">Telefone / WhatsApp</label>
+                  <input type="text" id="profPhone" maxlength="30" placeholder="(11) 99999-9999" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profSpecialties">Especialidades</label>
+                <input type="text" id="profSpecialties" maxlength="250"
+                       placeholder="Ex.: Instalação elétrica, troca de disjuntores, luminárias" />
+              </div>
+
+              <div class="form-group">
+                <label for="profBio">Sobre você e sua experiência *</label>
+                <textarea id="profBio" rows="4" required minlength="10" maxlength="1000"
+                          placeholder="Conte sua experiência, diferenciais e cuidados no atendimento residencial..."></textarea>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="profIsActive" checked />
+                <span>Perfil profissional ativo e visível para clientes</span>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Salvar perfil profissional</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL GENÉRICO REUTILIZÁVEL -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle">Detalhes</h2>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Fechar janela">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
